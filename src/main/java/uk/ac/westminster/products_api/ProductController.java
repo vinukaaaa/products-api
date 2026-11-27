@@ -7,10 +7,11 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/products")
 public class ProductController {
-    @Autowired
-    private ProductService productService;
+    private final ProductService productService;
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/")
     public List<Product> getAllProducts() {
